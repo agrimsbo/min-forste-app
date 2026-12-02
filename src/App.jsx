@@ -1,4 +1,4 @@
-import { CheckCircle2, Circle, Plus, Trash2 } from "lucide-react";
+import React, { useEffect, useMemo, useState } from "react";
 
 const standardOppgaver = [
   { id: 1, title: "Lære GitHub Pages", done: false },

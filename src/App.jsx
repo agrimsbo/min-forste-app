@@ -9,14 +9,18 @@ export default function App() {
   const [text, setText] = useState("");
 
   const [tasks, setTasks] = useState(() => {
+  try {
     const savedTasks = localStorage.getItem("oppgaver");
 
     if (savedTasks) {
       return JSON.parse(savedTasks);
     }
+  } catch (error) {
+    console.error("Kunne ikke lese lagrede oppgaver:", error);
+  }
 
-    return standardOppgaver;
-  });
+  return standardOppgaver;
+});
 
   const completed = useMemo(
     () => tasks.filter((task) => task.done).length,
